@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Eid Mubarak My Love</title>
+
+<style>
+
+body{
+margin:0;
+padding:0;
+font-family: 'Poppins', sans-serif;
+background: linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+color:white;
+overflow:hidden;
+text-align:center;
+}
+
+/* Moon */
+
+.moon{
+position:absolute;
+top:80px;
+right:120px;
+width:90px;
+height:90px;
+background:#fff;
+border-radius:50%;
+box-shadow:-25px 0 0 10px #203a43;
+}
+
+/* Lantern */
+
+.lantern{
+position:absolute;
+top:0;
+left:20%;
+font-size:40px;
+animation:swing 3s infinite ease-in-out;
+}
+
+@keyframes swing{
+0%{transform:rotate(10deg)}
+50%{transform:rotate(-10deg)}
+100%{transform:rotate(10deg)}
+}
+
+/* Card */
+
+.card{
+background:rgba(0,0,0,0.5);
+padding:40px;
+border-radius:20px;
+box-shadow:0 0 20px rgba(255,255,255,0.2);
+max-width:500px;
+}
+
+h1{
+color:#FFD700;
+font-size:40px;
+}
+
+button{
+padding:12px 25px;
+border:none;
+border-radius:30px;
+font-size:16px;
+cursor:pointer;
+background:#ff4d6d;
+color:white;
+margin-top:20px;
+}
+
+button:hover{
+background:#ff2e55;
+}
+
+/* Typewriter */
+
+#message{
+margin-top:20px;
+font-size:18px;
+min-height:80px;
+}
+
+/* Photos */
+
+.gallery{
+margin-top:20px;
+display:flex;
+gap:10px;
+justify-content:center;
+flex-wrap:wrap;
+}
+
+.gallery img{
+width:120px;
+height:120px;
+object-fit:cover;
+border-radius:10px;
+}
+
+/* Floating Hearts */
+
+.hearts span{
+position:fixed;
+bottom:-20px;
+font-size:22px;
+animation:float 6s linear infinite;
+}
+
+.hearts span:nth-child(1){left:10%}
+.hearts span:nth-child(2){left:30%;animation-delay:2s}
+.hearts span:nth-child(3){left:50%;animation-delay:4s}
+.hearts span:nth-child(4){left:70%;animation-delay:1s}
+.hearts span:nth-child(5){left:90%;animation-delay:3s}
+
+@keyframes float{
+0%{transform:translateY(0);opacity:1}
+100%{transform:translateY(-100vh);opacity:0}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="moon"></div>
+<div class="lantern">🏮</div>
+
+<div class="card">
+
+<h1>Eid Mubarak 🌙</h1>
+
+<h2>My Love ❤️</h2>
+
+<button onclick="startMessage()">Open My Eid Message</button>
+
+<p id="message"></p>
+
+<div class="gallery">
+
+<!-- Replace with your photos -->
+
+
+</div>
+
+</div>
+
+<audio autoplay loop>
+<source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="hearts">
+<span>❤️</span>
+<span>💖</span>
+<span>💕</span>
+<span>💗</span>
+<span>💘</span>
+</div>
+
+<script>
+
+const text = "Eid Mubarak My Love ❤️ On this beautiful Eid, I pray that Allah fills your life with happiness, peace, and endless love. Thank you for being the most special person in my life. I am very lucky to have you. 💕";
+
+let i = 0;
+
+function startMessage(){
+
+const speed = 50;
+
+function type(){
+if(i < text.length){
+document.getElementById("message").innerHTML += text.charAt(i);
+i++;
+setTimeout(type,speed);
+}
+}
+
+type();
+
+}
+
+</script>
+
+</body>
+</html>
